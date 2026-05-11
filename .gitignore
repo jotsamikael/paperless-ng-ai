@@ -1,0 +1,48 @@
+# Secrets / local env files
+.env
+.env.*
+!.env.example
+!.env.sample
+paperless/.env
+postgres/.env
+redis/.env
+gotenberg/.env
+tika/.env
+open-webui/.env
+ollama/.env
+paperless-ai/.env
+paperless-ai/data/.env
+paperless-gpt/.env
+dozzle/.env
+paperless-proxy.env
+# Paperless runtime data
+paperless/data/
+paperless/media/
+paperless/export/
+paperless/consume/
+# Database / cache / service data
+postgres/data/
+redis/data/
+open-webui/data/
+ollama/data/
+ollama/models/
+paperless-ai/data/
+dozzle/data/
+# Logs
+*.log
+logs/
+paperless/data/log/
+# Python / editor / OS noise
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Docker overrides / local-only files
+docker-compose.override.yml
+compose.override.yaml
+compose.override.yml

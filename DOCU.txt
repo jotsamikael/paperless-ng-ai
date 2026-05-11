@@ -1,0 +1,40 @@
+This solution is a self hosted document inbox based on paperless-ngx with extended futures based on self hosted AI.
+It let's you drop pdf scans, automatically runs OCR scan, organises documents with tags and makes everything searchable
+
+
+This solution uses docker and a number of containers:
+1. Paperless-ngx: Act as file cabinet, stores documents and makes indexing possible (Can run without AI) | PORT = 8000
+2. Ollama: Act as local AI engine, that is the brain running our AI model
+3. Paperless-AI: for tagging documents titles meta-data and suggestions (Addon that improves metadata) | PORT = 3000
+4. Paperless-GTP: For a computer vision model OCR (Huge upgrade for OCR accuracy) Addon that improves OCR | PORT = 3002
+5. Postgres: Relation db 
+6. Redis: In memory db 
+7. Gotenberg: Converts documents to PDF 
+8. Dozzle: Container logs monitoring | PORT = 8080
+9. Tika: Extract metadata from documents 
+10. Openweb ui: Help us manage Ollama | PORT = 3001
+
+Each has it's own separate .env file
+
+To start it run: "docker compose up -d"
+
+Use: "docker ps" to check all your containers are up and running
+Go to openwebui localhost:3001, create and account (admin account)
+Then download a model by going to: Profile -> Admin Panel -> Settings-> Models
+Download llama3.2:3b
+Confirm it works by typing a basic prompt in chat
+
+Then check paperless-ngx works:
+Go to localhost:8000 and create account
+
+Next we need to setup paperless-ai and to do that we need a token from paperless
+Go to Admin-> Profile and click on "API Auth Token" generate then copy
+Then go to .env file of paperless-ai and paste it in: PAPERLESS_API_TOKEN=
+Make sure the other variables are correct (PAPERLESS_USERNAME, PAPERLESS_API_URL etc..)
+next restart paperless to update changes, run: docker compose restart
+
+Next go to paperless-ai on port 3000 and make sure it is running
+setup account, connection settings, ai settings and advanced settings
+
+
+Go back to paperless and upload a few documents
